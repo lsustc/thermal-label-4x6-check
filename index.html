@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>thermal-label-4x6-check — Free 4×6 Thermal Label PDF Preflight &amp; DPI Troubleshooter</title>
+  <meta name="description" content="Open-source (MIT) 4x6 thermal shipping label PDF page-box preflight, 203/300 DPI pixel grid calculator, Fit-to-Page barcode blur troubleshooter, and carrier native 4x6 guide for Rollo, MUNBYN, and Zebra." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181b'/%3E%3Crect x='7' y='4' width='18' height='24' rx='2' fill='none' stroke='%23f8f7f3' stroke-width='2'/%3E%3Cpath d='M10 21h2v4h-2zm3 0h1v4h-1zm2 0h2v4h-2zm3 0h1v4h-1zm2 0h2v4h-2z' fill='%2314b8a6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <h1>thermal-label-4x6-check</h1>
+        <p>Read-only 4×6 thermal shipping label PDF preflight, 203/300 DPI pixel grid &amp; Fit-to-Page barcode blur troubleshooter. Zero uploads, zero cookies, MIT licensed.</p>
+      </div>
+      <div class="badges">
+        <span class="badge ok">MIT · Read-Only · 0 Uploads</span>
+        <a class="badge" href="https://github.com/lsustc/thermal-label-4x6-check" target="_blank" rel="noopener">GitHub CLI ↗</a>
+      </div>
+    </header>
+
+    <section class="card" aria-label="Thermal printer and sheet diagnostics">
+      <h2>1. 4×6 Thermal DPI &amp; Fit-to-Page Barcode Blur Calculator</h2>
+      <div class="controls">
+        <div class="field">
+          <label for="dpiSelect">Thermal Printhead DPI</label>
+          <select id="dpiSelect"></select>
+        </div>
+        <div class="field">
+          <label for="targetSelect">Label Stock Size</label>
+          <select id="targetSelect"></select>
+        </div>
+        <div class="field">
+          <label for="sheetSelect">Source PDF Page Size</label>
+          <select id="sheetSelect"></select>
+        </div>
+        <div class="field">
+          <label for="scaleModeSelect">Print Dialog Scaling</label>
+          <select id="scaleModeSelect">
+            <option value="actual">100% / Actual Size (Correct)</option>
+            <option value="fit" selected>Fit to Page / Shrink to Fit</option>
+          </select>
+        </div>
+      </div>
+      <div class="presets">
+        <span>Common seller issues:</span>
+        <button type="button" class="chip" data-preset="rollo-letter">Rollo + 8.5×11&quot; Letter</button>
+        <button type="button" class="chip" data-preset="munbyn-a4">MUNBYN + Vinted A4</button>
+        <button type="button" class="chip" data-preset="rot-6x4">6×4&quot; Landscape</button>
+        <button type="button" class="chip" data-preset="clean-4x6">Clean 4×6&quot; @ 100%</button>
+      </div>
+      <div id="diagAlert"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>2. Printhead Pixel Grid &amp; Scaling Math <span id="riskBadge" class="badge">Checking</span></h2>
+        <div id="dpiKv" class="kv-list"></div>
+        <div id="scaleSvg" class="svg-box" aria-label="Source sheet vs 4x6 stock scale preview"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. 100% Actual Size Driver Checklist</h2>
+        <p class="sub">Apply these settings in Chrome, Acrobat, macOS Preview, or Windows Printer Preferences before blaming the thermal head.</p>
+        <ul id="driverChecklist" class="checklist"></ul>
+        <div class="actions">
+          <button id="copyChecklistBtn" type="button" class="btn">Copy Printer Config</button>
+          <span id="copyMsg" class="copy-msg" aria-live="polite"></span>
+        </div>
+        <pre id="cliHint" class="cli-pre"></pre>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>4. Local Read-Only PDF 4×6 Page-Box Preflight</h2>
+      <p class="sub">Checks every page's MediaBox, CropBox, and Rotate locally in your browser against your selected stock size. Catches 8.5×11&quot; Letter, A4 packing slips, and rotated 6×4&quot; pages before printing.</p>
+      <div id="dropzone" class="dropzone">
+        <p style="margin:0 0 10px;font-size:0.89rem;">Drop any shipping label <strong>.pdf</strong> here or load the built-in mixed-sheet demo (never leaves your device).</p>
+        <input id="pdfInput" type="file" accept="application/pdf,.pdf" />
+        <div class="actions" style="justify-content:center;margin-top:0;">
+          <button id="pickPdfBtn" type="button" class="btn">Choose Local PDF</button>
+          <button id="samplePdfBtn" type="button" class="btn sec">Try Built-In Mixed-Sheet Sample (5 Pages)</button>
+        </div>
+      </div>
+      <div id="pdfSummary"></div>
+      <div id="pdfPageRows" class="page-rows"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. Carrier &amp; Marketplace Native 4×6 Settings (Flip These First)</h2>
+      <p class="sub">For single-store orders, turning on native 4×6 export in your platform settings avoids cropping entirely. Use preflight when dealing with mixed carriers, returns, or A4 packing-slip bundles.</p>
+      <div id="carrierGrid" class="carrier-grid"></div>
+    </section>
+
+    <section class="card handoff">
+      <h2>Stuck With Full-Sheet 8.5×11&quot; or A4 Label PDFs?</h2>
+      <p>
+        <strong>thermal-label-4x6-check</strong> is strictly read-only — it inspects page boxes and diagnoses scaling issues, and never crops or edits PDFs. When a carrier or return portal only gives you full-sheet 8.5×11&quot; / A4 PDFs or mixed packing slips, <strong>LabelTrim Pro</strong> crops exact 4×6 vector labels locally in your browser (zero upload, zero cookies): <strong>5 watermark-free single-label exports/day free</strong>, or <strong>$14.99 one-time</strong> to unlock merged batch export and a 4×6 SKU Pick List.
+      </p>
+      <div class="actions">
+        <a class="btn cta" href="https://labeltrim.deepfundai.com/?sample=1&utm_source=dir" target="_blank" rel="noopener">Open LabelTrim Pro (Free 5/Day · Sample Ready) ↗</a>
+        <a class="btn sec" href="https://github.com/lsustc/thermal-label-4x6-check" target="_blank" rel="noopener">Install Python CLI (MIT) ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>MIT License</strong> · Independent open-source diagnostic tool. Not affiliated with Rollo, MUNBYN, Zebra, Brother, DYMO, USPS, UPS, FedEx, Evri, Royal Mail, Amazon, eBay, Etsy, Poshmark, Vinted, or Shopify.</div>
+      <div>Calculations are geometric PDF page-box and printhead DPI diagnostics only; always run a physical test print on your own stock and verify barcode readability before shipping high-volume batches.</div>
+    </footer>
+  </main>
+
+  <script src="thermal-data.js"></script>
+  <script src="pdf-inspector.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
