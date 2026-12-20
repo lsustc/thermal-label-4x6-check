@@ -1,8 +1,23 @@
 __pycache__/
 *.py[cod]
+.venv/
 .pytest_cache/
+node_modules/
 dist/
 build/
 *.egg-info/
+
+# Secrets & Credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+
+# OS & Worktrees
 .DS_Store
 Thumbs.db
+.worktrees/
+
