@@ -5,6 +5,7 @@ Zero-dependency Python 3.9+ CLI and browser diagnostics tool for **4×6 in (`288
 Built for eBay, Etsy, Shopify, Amazon FBA, Poshmark, Vinted, USPS, UPS, FedEx, Evri, and Royal Mail sellers printing on **Rollo, MUNBYN, Zebra, Brother, and DYMO** thermal printers.
 
 - **Web Diagnostics & Local PDF Inspector (no login, zero uploads):** https://lsustc.github.io/thermal-label-4x6-check/
+- **Field Guide (why 4x6 thermal labels print blurry barcodes & PDF scaling math):** https://gist.github.com/lsustc/2870c0229131570d073d8da8ee17b104
 - **License:** MIT
 
 ## Why this exists
