@@ -13,7 +13,7 @@ PT_PER_INCH = 72.0
 MM_PER_INCH = 25.4
 PT_PER_MM = PT_PER_INCH / MM_PER_INCH
 
-HANDOFF_URL = "https://labeltrim.deepfundai.com/?sample=1&utm_source=dir"
+HANDOFF_URL = "https://labeltrim.deepfundai.com/?sample=1&utm_source=github"
 
 TARGET_SPECS: Dict[str, Dict[str, Any]] = {
     "4x6": {

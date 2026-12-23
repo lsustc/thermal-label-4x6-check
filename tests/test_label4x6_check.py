@@ -119,6 +119,7 @@ class TestThermalLabelCheck(unittest.TestCase):
             self.assertEqual(data["warn_pages"], [5])
             self.assertEqual(data["counts"], {"pass": 2, "warn": 1, "fail": 3})
             self.assertEqual(data["handoff"]["url"], HANDOFF_URL)
+            self.assertIn("utm_source=github", data["handoff"]["url"])
             self.assertEqual(data["pages"][5]["effective_box"], "CropBox")
 
     def test_objstm_compressed_page_box(self) -> None:

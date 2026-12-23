@@ -56,6 +56,6 @@ python -m unittest discover -s tests -v
 
 `thermal-label-4x6-check` is strictly **read-only**. It inspects PDF page boxes and calculates DPI/scaling numbers; it never crops, rotates, merges, or modifies PDF files, and it does not test physical barcode scanners.
 
-If preflight flags full-sheet `8.5×11"` / `A4` pages or mixed packing slips that your carrier won't export as native `4×6`, [LabelTrim Pro](https://labeltrim.deepfundai.com/?sample=1&utm_source=dir) runs locally in your browser (zero file upload, zero cookies) to crop vector `4×6` labels — free for up to **5 watermark-free single-label exports/day**, or **$14.99 one-time** to unlock merged batch export and a `4×6` SKU Pick List.
+If preflight flags full-sheet `8.5×11"` / `A4` pages or mixed packing slips that your carrier won't export as native `4×6`, [LabelTrim Pro](https://labeltrim.deepfundai.com/?sample=1&utm_source=github) runs locally in your browser (zero file upload, zero cookies) to crop vector `4×6` labels — free for up to **5 watermark-free single-label exports/day**, or **$14.99 one-time** to unlock merged batch export and a `4×6` SKU Pick List.
 
 Independent open-source project under the MIT License; not affiliated with Rollo, MUNBYN, Zebra, Brother, DYMO, USPS, UPS, FedEx, Evri, Royal Mail, Amazon, eBay, Etsy, Poshmark, Vinted, or Shopify.

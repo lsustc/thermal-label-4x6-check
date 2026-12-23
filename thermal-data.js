@@ -1,5 +1,5 @@
 window.THERMAL_DATA = {
-  handoffUrl: "https://labeltrim.deepfundai.com/?sample=1&utm_source=dir",
+  handoffUrl: "https://labeltrim.deepfundai.com/?sample=1&utm_source=github",
   targets: {
     "4x6": {
       id: "4x6",
